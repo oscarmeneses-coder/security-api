@@ -1,0 +1,34 @@
+name: Github Action Template
+on:
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '30 5,17 * * *'
+  workflow_call:
+    inputs:
+      username:
+        description: 'A username passed from the caller workflow'
+        default: 'john-doe'
+        required: false
+        type: string
+  permissions:
+    actions: read|write|none
+
+
+jobs:
+# This workflow contains a single job called "build"
+  build:
+    runs-on: ubuntu-latest
+# Steps represent a sequence of tasks that will be executed as part of the job
+  steps:
+    - uses: actions/checkout@v4
+    if: ${{ github.event_name == 'pull_request' && github.event.action == 'unassigned' }}
+    shell: zsh
+    name: NPM Install Package
+    run: npm install
+    with:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      first_name: Github
+      last_name: Action
+      args: The ${{ github.event_name }} event triggered this step.
+    entrypoint: /bin/echo
