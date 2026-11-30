@@ -16,19 +16,17 @@ on:
 
 
 jobs:
-# This workflow contains a single job called "build"
   build:
     runs-on: ubuntu-latest
-# Steps represent a sequence of tasks that will be executed as part of the job
-  steps:
-    - uses: actions/checkout@v4
-    if: ${{ github.event_name == 'pull_request' && github.event.action == 'unassigned' }}
-    shell: zsh
-    name: NPM Install Package
-    run: npm install
-    with:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      first_name: Github
-      last_name: Action
-      args: The ${{ github.event_name }} event triggered this step.
-    entrypoint: /bin/echo
+    steps:
+      - uses: actions/checkout@v4
+      if: ${{ github.event_name == 'pull_request' && github.event.action == 'unassigned' }}
+      shell: zsh
+      name: NPM Install Package
+      run: npm install
+      with:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        first_name: Github
+        last_name: Action
+        args: The ${{ github.event_name }} event triggered this step.
+      entrypoint: /bin/echo
