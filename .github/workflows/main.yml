@@ -29,4 +29,4 @@ jobs:
         first_name: Github
         last_name: Action
         args: The ${{ github.event_name }} event triggered this step.
-      entrypoint: /bin/echo
+        entrypoint: /bin/echo
